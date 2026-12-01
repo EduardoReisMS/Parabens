@@ -1,25 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Presentes</title>
-    <!-- <link rel="stylesheet" href="styles/pagprincipal.css"> -->
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
 
+        /* Cores do site
 
-        /*
-
-        #3646EE
-        #377FED
-        #6337ED
+            #3646EE
+            #377FED
+            #6337ED
 
         */
 
         * {
-            margin: 0px;
-            
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
         }
 
         header {
@@ -31,12 +34,8 @@
             font-family: 'Dancing Script', cursive;
             text-align: center;
             color: white;
-            padding: 5px 0px;
+            padding: 5px 0;
             text-shadow: 2px 1px 1px #000000;
-        }
-
-        body {
-            font-family: 'Courier New', Courier, monospace;
         }
 
         main {
@@ -50,7 +49,7 @@
         }
 
         h1 {
-            padding: 10px 0px;
+            padding: 10px 0;
             font-size: 1.5em;
             text-align: center;
         }
@@ -66,16 +65,16 @@
             color: black;
         }
 
-        p {
-            padding: 0px 15px;
-        }
-
         a:hover {
             background-color: #6337ED;
         }
 
+        p {
+            padding: 0 15px;
+        }
+
         h2 {
-            margin: 10px 0px;
+            margin: 10px 0;
             text-align: center;
         }
 
@@ -87,6 +86,7 @@
 
         #conversa {
             width: 370px;
+            max-width: 100%;
             display: block;
             margin: 0 auto;
         }
@@ -97,13 +97,15 @@
             margin: 0 auto;
         }
 
+        /* CONTAGEM REGRESSIVA */
+
         #container {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                height: 30vh;
-                gap: 20px;
-            }
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 30vh;
+            gap: 20px;
+        }
 
         .unidade {
             font-size: 1.2em;
@@ -113,31 +115,330 @@
         }
 
         .unidade p {
-                margin: 0 0 5px 0;
-                font-size: 16px;
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            padding: 0;
         }
 
         .unidade span {
-                font-size: 2em;
+            font-size: 2em;
+            font-variant-numeric: tabular-nums;
         }
-        
+
         #pagprincipal {
             text-align: center;
         }
 
+        /* SEÇÃO DOS NOVOS PRESENTES */
+
+        #presentes-especiais {
+            margin: 10px 0 60px;
+            padding-left: 15px;
+            padding-right: 15px;
+            text-align: center;
+        }
+
+        #mensagem0112 {
+            margin: 10px 0 60px;
+            padding-left: 15px;
+            padding-right: 15px;
+            text-indent: 27px;
+            text-align: justify;
+        }
+
+        /* ANIMAÇÃO DE ENTRADA */
+
+        .revelar {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .revelar.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* CENÁRIO DO CARTÃO */
+
+        .cena-cartao {
+            width: 85%;
+            max-width: 320px;
+            aspect-ratio: 1.586;
+            margin: 50px auto 0;
+            perspective: 1000px;
+        }
+
+        /* FLUTUAÇÃO DO CARTÃO */
+
+        .flutuacao {
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: flutuar 3s ease-in-out infinite;
+        }
+
+        /* CARTÃO 3D */
+
+        .cartao {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: girar 8s linear infinite;
+        }
+
+        .cartao-frente,
+        .cartao-verso {
+            position: absolute;
+            inset: 0;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #3646EE, #6337ED);
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: 0 5px 20px #00000025;
+            text-align: left;
+        }
+
+        .cartao-frente h2 {
+            font-size: 1.2em;
+            text-align: left;
+            margin: 0;
+        }
+
+        .cartao-frente p,
+        .cartao-verso p {
+            padding: 0;
+        }
+
+        /* CHIP DO CARTÃO */
+
+        .chip {
+            position: relative;
+            width: 38px;
+            height: 28px;
+            background: linear-gradient(135deg, #F6DF9B, #BA9146);
+            border-radius: 5px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .chip::before {
+            content: "";
+            position: absolute;
+            inset: 8px 0;
+            border-top: 1px solid #94743e;
+            border-bottom: 1px solid #94743e;
+        }
+
+        .chip::after {
+            content: "";
+            position: absolute;
+            inset: 0 12px;
+            border-left: 1px solid #94743e;
+            border-right: 1px solid #94743e;
+        }
+
+        .numero-cartao {
+            font-size: clamp(12px, 4vw, 17px);
+            letter-spacing: 1px;
+            margin-top: 12px;
+            white-space: nowrap;
+        }
+
+        .nome-cartao {
+            font-size: 0.9em;
+            margin-top: 10px;
+            letter-spacing: 2px;
+        }
+
+        .logo-cartao {
+            position: absolute;
+            right: 20px;
+            bottom: 15px;
+            display: flex;
+        }
+
+        .logo-cartao span {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background-color: #ffffffb0;
+        }
+
+        .logo-cartao span:last-child {
+            margin-left: -10px;
+            background-color: #ffffff60;
+        }
+
+        /* VERSO DO CARTÃO */
+
+        .cartao-verso {
+            transform: rotateY(180deg);
+        }
+
+        .tarja {
+            background-color: #222;
+            height: 35px;
+            margin: 5px -20px 15px;
+        }
+
+        .assinatura {
+            background-color: #eee;
+            color: #333;
+            padding: 8px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .mensagem-cartao {
+            margin-top: 12px;
+            font-size: 0.7em;
+            text-align: center;
+        }
+
+        /* SOMBRA DO CARTÃO */
+
+        .sombra-cartao {
+            width: 55%;
+            max-width: 200px;
+            height: 15px;
+            background-color: #00000030;
+            border-radius: 50%;
+            filter: blur(7px);
+            margin: 30px auto 0;
+            animation: sombra 3s ease-in-out infinite;
+        }
+
+        /* ANIMAÇÕES DO CARTÃO */
+
+        @keyframes flutuar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        @keyframes girar {
+            from {
+                transform: rotateY(0deg);
+            }
+
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        @keyframes sombra {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(0.75);
+                opacity: 0.3;
+            }
+        }
+
+        /* INGRESSO CINEMARK */
+
+        .ingressos {
+            width: 100%;
+            max-width: 650px;
+            margin: 50px auto 30px;
+        }
+
+        .ingressos img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px #00000030;
+        }
+
+        .ingressos a {
+            display: block;
+        }
+
+        .ingressos a:hover {
+            background-color: transparent;
+        }
+
+        /* ANIMAR APENAS QUANDO ESTIVER VISÍVEL */
+
+        .flutuacao,
+        .cartao,
+        .sombra-cartao {
+            animation-play-state: paused;
+        }
+
+        #presentes-especiais.visivel .flutuacao,
+        #presentes-especiais.visivel .cartao,
+        #presentes-especiais.visivel .sombra-cartao {
+            animation-play-state: running;
+        }
+
+        /* ACESSIBILIDADE */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .flutuacao,
+            .cartao,
+            .sombra-cartao {
+                animation: none;
+            }
+
+            .revelar {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* TELAS MENORES */
+
+        @media (max-width: 340px) {
+
+            .cartao-frente,
+            .cartao-verso {
+                padding: 12px;
+            }
+
+            .tarja {
+                margin-left: -12px;
+                margin-right: -12px;
+            }
+
+            #container {
+                gap: 10px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
+
     <header>
         <h1>Juju <br>Temp</h1>
     </header>
+
     <nav>
         <div id="nav">
             <p><a href="pagprincipal.html">Voltar</a></p>
         </div>
     </nav>
+
     <main>
-        <h1>Presentes entregues</h1>
+
+        <h1>Presentes entregues em 2025</h1>
+
         <ul>
             <li>Almoço;</li>
             <li>Batom e Gloss;</li>
@@ -149,72 +450,142 @@
 
         <h1>01/12/2026</h1>
 
-        <div id="container">
+        <section >
+            
+        </section>
 
-            <div class="unidade">
-                <p>D</p>
-                <span id="dias"></span>
+        <!-- NOVA SEÇÃO DE PRESENTES -->
+
+        <section id="presentes-especiais" hidden>
+
+            <h1>Seus presentes</h1>
+
+            <div id="mensagem0112">
+                <p>No dia 18/10, estávamos conversando sobre algumas coisas e você citou sobre eu pagar suas manutenções este mês. Bom, como você fará duas vezes, pode deixar que essa no início do mês eu pago - como você já adivinhou.</p>
+                <p>Além disso, você havia comentado sobre querer ir ao cinema no dia do seu aniversário. Por uma baita coincidência, eu já havia decidido te dar 2 ingressos este mês para você usar quando quisesse. Se fosse planejado, não daria certo.</p>
+                <p>Aproveite o início do seu mês favorito com muita alegria! Nos vemos dia 27/12.</p>
             </div>
 
-            <div class="unidade">
-                <p>H</p>
-                <span id="horas"></span>
+            <!-- CARTÃO DE CRÉDITO -->
+
+            <div class="cena-cartao">
+
+                <div class="flutuacao">
+
+                    <div class="cartao">
+
+                        <!-- FRENTE DO CARTÃO -->
+
+                        <div class="cartao-frente">
+
+                            <h2>Juju Temp</h2>
+
+                            <div class="chip"></div>
+
+                            <p class="numero-cartao">
+                                •••• •••• •••• 2026
+                            </p>
+
+                            <p class="nome-cartao">JUJU</p>
+
+                            <div class="logo-cartao">
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                        </div>
+
+                        <!-- VERSO DO CARTÃO -->
+
+                        <div class="cartao-verso">
+
+                            <div class="tarja"></div>
+
+                            <div class="assinatura">
+                                Juju Temp
+                            </div>
+
+                            <p class="mensagem-cartao">
+                                Unhas, cílios e sobrancelhas em dia!
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
-            <div class="unidade">
-                <p>M</p>
-                <span id="minutos"></span>
+            <div class="sombra-cartao"></div>
+
+            <!-- INGRESSO CINEMARK -->
+
+            <div class="ingressos">
+
+                <a href="imagens/ingresso.png"
+                   target="_blank"
+                   rel="noopener">
+
+                    <img src="imagens/ingresso.png"
+                         alt="Vale-presente de dois ingressos Cinemark">
+
+                </a>
+
             </div>
 
-            <div class="unidade">
-                <p>S</p>
-                <span id="segundos"></span>
-            </div>
-        </div>
+        </section>
 
-        <div>
-            <span id="dias"></span>
-            <span id="horas"></span>
-            <span id="minutos"></span>
-            <span id="segundos"></span>
-        </div>
+    </main>
 
-            <script>
-                const dataDestino = new Date("2026-12-01T00:00:00");
-                function atualizarContagem() {
-                const agora = new Date();
-                const diferenca = dataDestino - agora;
+    <script>
+    const dataLiberacao = new Date("2026-12-01T00:00:00-03:00");
 
-                if (diferenca <= 0) {
-                    document.getElementById("dias").textContent = "0";
-                    document.getElementById("horas").textContent = "0";
-                    document.getElementById("minutos").textContent = "0";
-                    document.getElementById("segundos").textContent = "0";
-                    return;
+    function liberarPresentes() {
+        if (new Date() >= dataLiberacao) {
+            document.getElementById("presentes-especiais").hidden = false;
+        }
+    }
+
+    liberarPresentes();
+    setInterval(liberarPresentes, 1000);
+    </script>
+
+    <script>
+    /* ANIMAÇÃO AO DESCER A PÁGINA */
+
+    const secaoPresentes = document.getElementById("presentes-especiais");
+
+    if ("IntersectionObserver" in window) {
+
+        secaoPresentes.classList.add("revelar");
+
+        const observador = new IntersectionObserver((entradas) => {
+
+            entradas.forEach((entrada) => {
+
+                if (entrada.isIntersecting) {
+
+                    entrada.target.classList.add("visivel");
+
+                    observador.unobserve(entrada.target);
+
                 }
 
-                const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-                const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
-                const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
-                const segundos = Math.floor((diferenca / 1000) % 60);
+            });
 
-                document.getElementById("dias").textContent = dias;
-                document.getElementById("horas").textContent = horas;
-                document.getElementById("minutos").textContent = minutos;
-                document.getElementById("segundos").textContent = segundos;}
+        }, {
+            threshold: 0.15
+        });
 
-                atualizarContagem();
-                setInterval(atualizarContagem, 1000);
-            </script>
-            <!-- <h1>Próxima comemoração</h1>
-            <h2>Primeira parte entregue</h2>
-            <ul>
-                <li>2 ingressos para o cinema;</li>
-                <li>Manutenções: Cílios, sobrancelhas e unhas.</li>
-            </ul>
-            <img src="imagens/Screenshot_6.png" alt="Presentes" id="conversa">
-            <p><br>O último presente será entregue no dia 27/12/2026.</p><br>
-        <div id="img"><img src="imagens/teste.png"></div> -->
-    </main>
+        observador.observe(secaoPresentes);
+
+    } else {
+
+        secaoPresentes.classList.add("visivel");
+
+    }
+</script>
+
 </body>
 </html>
