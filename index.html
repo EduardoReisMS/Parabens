@@ -1,149 +1,523 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parabéns</title>
+
     <style>
-        @charset "UTF-8";
-
-        /* Fontes de texto
-
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
 
-        
-        .dancing-script-<uniquifier> {
-        font-family: "Dancing Script", cursive;
-        font-optical-sizing: auto;
-        font-weight: <weight>;
-        font-style: normal;
+        /* CONFIGURAÇÕES GERAIS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-
-        */
-
-        /* Cores do site
-
-        #3646EE
-        #377FED
-        #6337ED
-
-        */
-
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
 
         body {
-            background-image: linear-gradient(to bottom, #3646EE, #377FED);
-            height: 95vh;
+            background: linear-gradient(
+                155deg,
+                #2636AD,
+                #3646EE 50%,
+                #377FED
+            );
+
+            min-height: 100vh;
+            min-height: 100dvh;
             color: white;
+            font-family: Georgia, serif;
         }
+
+        main {
+            position: relative;
+            isolation: isolate;
+            min-height: 100vh;
+            min-height: 100dvh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+            padding: 100px 20px;
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+
+        #conteudo {
+            position: relative;
+            z-index: 3;
+
+            width: 100%;
+            max-width: 450px;
+
+            text-align: center;
+
+            animation: aparecer 1.5s ease both;
+        }
+
+        /* TÍTULO */
 
         h1 {
-            font-size: 3em;
             font-family: 'Dancing Script', cursive;
-            text-align: center;
-            text-shadow: 2px 1px 1px #000000;
+            font-size: clamp(3em, 10vw, 4.5em);
+            font-weight: 600;
+
+            text-shadow: 2px 2px 5px #00000040;
+
+            margin-bottom: 20px;
         }
 
+        .divisoria {
+            width: 70px;
+            height: 1px;
+
+            background-color: #FFFFFF70;
+
+            margin: 0 auto 20px;
+        }
+
+        #subtitulo {
+            font-size: 0.95em;
+            font-style: italic;
+            color: #E0E6FF;
+        }
+
+        /* CONTAGEM REGRESSIVA */
+
         #container {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                height: 50vh;
-                gap: 20px;
-            }
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+
+            gap: 10px;
+
+            width: 100%;
+            margin: 45px auto 40px;
+            padding: 25px 12px;
+
+            background-color: #FFFFFF12;
+
+            border: 1px solid #FFFFFF40;
+            border-radius: 20px;
+
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+
+            box-shadow: 0 8px 30px #00000015;
+        }
 
         .unidade {
-            font-size: 1.2em;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        .unidade p {
-                margin: 0 0 5px 0;
-                font-size: 16px;
+        .unidade span {
+            font-size: clamp(1.8em, 8vw, 2.8em);
+            font-variant-numeric: tabular-nums;
         }
 
-        .unidade span {
-                font-size: 2em;
+        .unidade p {
+            margin-top: 8px;
+
+            font-size: 0.65em;
+            letter-spacing: 1px;
+            color: #E0E6FF;
         }
-        
+
+        /* BOTÃO PARA A PÁGINA PRINCIPAL */
+
         #pagprincipal {
             text-align: center;
         }
 
-        a {
-            font-size: 2em;
+        #pagprincipal a {
+            display: inline-block;
+
+            padding: 13px 35px;
+
+            background-color: #FFFFFF15;
+            border: 1px solid #FFFFFF80;
+            border-radius: 30px;
+
             color: white;
             text-decoration: none;
+            font-size: 1em;
+
+            transition: background-color 0.3s,
+                        transform 0.3s;
+
+            animation: pulsar 3s ease-in-out infinite;
         }
+
+        #pagprincipal a:hover {
+            background-color: #FFFFFF30;
+            transform: scale(1.05);
+        }
+
+        #pagprincipal a:active {
+            transform: scale(0.95);
+        }
+
+        /* LÍRIOS DECORATIVOS */
+
+        .lirio {
+            position: absolute;
+
+            width: clamp(180px, 55vw, 380px);
+            height: auto;
+
+            z-index: 1;
+            pointer-events: none;
+            user-select: none;
+
+            filter: drop-shadow(0 5px 10px #00000020);
+        }
+
+        .lirio-superior {
+            top: -45px;
+            left: -45px;
+
+            transform-origin: top left;
+
+            animation: balancarSuperior 7s ease-in-out infinite;
+        }
+
+        .lirio-inferior {
+            bottom: -40px;
+            right: -35px;
+
+            transform-origin: bottom right;
+
+            animation: balancarInferior 8s ease-in-out infinite;
+        }
+
+        /* PARTÍCULAS LUMINOSAS */
+
+        #particulas {
+            position: absolute;
+            inset: 0;
+
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particula {
+            position: absolute;
+            bottom: -15px;
+
+            background-color: white;
+            border-radius: 50%;
+
+            box-shadow: 0 0 8px #FFFFFF80;
+
+            animation: subir linear infinite;
+        }
+
+        /* ANIMAÇÕES */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulsar {
+            0%, 100% {
+                box-shadow: 0 0 0 #FFFFFF00;
+            }
+
+            50% {
+                box-shadow: 0 0 20px #FFFFFF35;
+            }
+        }
+
+        @keyframes balancarSuperior {
+            0%, 100% {
+                transform: rotate(-3deg);
+            }
+
+            50% {
+                transform: rotate(4deg);
+            }
+        }
+
+        @keyframes balancarInferior {
+            0%, 100% {
+                transform: rotate(3deg);
+            }
+
+            50% {
+                transform: rotate(-4deg);
+            }
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.6;
+            }
+
+            85% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-115vh);
+                opacity: 0;
+            }
+        }
+
+        /* ADAPTAÇÃO PARA COMPUTADORES */
+
+        @media (min-width: 768px) {
+
+            #conteudo {
+                max-width: 500px;
+            }
+
+            #container {
+                padding: 30px 20px;
+                margin: 50px auto 45px;
+            }
+
+            #subtitulo {
+                font-size: 1.1em;
+            }
+
+            .lirio {
+                width: clamp(280px, 32vw, 480px);
+            }
+
+            .lirio-superior {
+                top: -60px;
+                left: -50px;
+            }
+
+            .lirio-inferior {
+                bottom: -50px;
+                right: -40px;
+            }
+
+        }
+
+        /* CELULARES MENORES */
+
+        @media (max-width: 340px) {
+
+            main {
+                padding: 90px 15px;
+            }
+
+            #container {
+                gap: 5px;
+                padding: 20px 8px;
+            }
+
+            .lirio {
+                width: 170px;
+            }
+
+            .unidade p {
+                letter-spacing: 0;
+            }
+
+        }
+
+        /* ACESSIBILIDADE */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            #particulas {
+                display: none;
+            }
+
+        }
+
     </style>
 </head>
+
 <body>
 
-    <main> 
-        <div>
-            <H1>The Big Day</H1>
-        </div>
-        <div id="container">
+    <main>
 
-            <div class="unidade">
-                <p>D</p>
-                <span id="dias"></span>
+        <!-- PARTÍCULAS DO FUNDO -->
+
+        <div id="particulas" aria-hidden="true"></div>
+
+        <!-- LÍRIOS DECORATIVOS -->
+
+        <img
+            src="imagens/lirio-superior.png"
+            class="lirio lirio-superior"
+            alt=""
+            aria-hidden="true"
+        >
+
+        <img
+            src="imagens/lirio-inferior.png"
+            class="lirio lirio-inferior"
+            alt=""
+            aria-hidden="true"
+        >
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <div id="conteudo">
+
+            <h1>The Big Day</h1>
+
+            <div class="divisoria"></div>
+
+            <p id="subtitulo">
+                A espera por um dia especial.
+            </p>
+
+            <!-- CONTADOR -->
+
+            <div id="container">
+
+                <div class="unidade">
+                    <span id="dias">00</span>
+                    <p>DIAS</p>
+                </div>
+
+                <div class="unidade">
+                    <span id="horas">00</span>
+                    <p>HORAS</p>
+                </div>
+
+                <div class="unidade">
+                    <span id="minutos">00</span>
+                    <p>MIN</p>
+                </div>
+
+                <div class="unidade">
+                    <span id="segundos">00</span>
+                    <p>SEG</p>
+                </div>
+
             </div>
 
-            <div class="unidade">
-                <p>H</p>
-                <span id="horas"></span>
+            <!-- BOTÃO DE ENTRADA -->
+
+            <div id="pagprincipal">
+                <a href="pagprincipal.html">
+                    Continuar »
+                </a>
             </div>
 
-            <div class="unidade">
-                <p>M</p>
-                <span id="minutos"></span>
-            </div>
+        </div>
 
-            <div class="unidade">
-                <p>S</p>
-                <span id="segundos"></span>
-            </div>
-        </div>
-        <div>
-            <span id="dias"></span>
-            <span id="horas"></span>
-            <span id="minutos"></span>
-            <span id="segundos"></span>
-        </div>
-        <div id="pagprincipal">
-            <a href="pagprincipal.html">»»</a>
-        </div>
     </main>
 
-    <script>
-        const dataDestino = new Date("2026-12-27T00:00:00");
-        function atualizarContagem() {
-        const agora = new Date();
-        const diferenca = dataDestino - agora;
+    <!-- SCRIPT DO CONTADOR -->
 
-        if (diferenca <= 0) {
-            document.getElementById("dias").textContent = "0";
-            document.getElementById("horas").textContent = "0";
-            document.getElementById("minutos").textContent = "0";
-            document.getElementById("segundos").textContent = "0";
-            return;
+    <script>
+
+        const dataDestino = new Date("2026-12-27T00:00:00");
+
+        function atualizarContagem() {
+
+            const agora = new Date();
+
+            const diferenca = Math.max(0, dataDestino - agora);
+
+            const dias = Math.floor(
+                diferenca / (1000 * 60 * 60 * 24)
+            );
+
+            const horas = Math.floor(
+                (diferenca / (1000 * 60 * 60)) % 24
+            );
+
+            const minutos = Math.floor(
+                (diferenca / (1000 * 60)) % 60
+            );
+
+            const segundos = Math.floor(
+                (diferenca / 1000) % 60
+            );
+
+            document.getElementById("dias").textContent =
+                String(dias).padStart(2, "0");
+
+            document.getElementById("horas").textContent =
+                String(horas).padStart(2, "0");
+
+            document.getElementById("minutos").textContent =
+                String(minutos).padStart(2, "0");
+
+            document.getElementById("segundos").textContent =
+                String(segundos).padStart(2, "0");
+
         }
 
-        const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-        const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
-        const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
-        const segundos = Math.floor((diferenca / 1000) % 60);
-
-        document.getElementById("dias").textContent = dias;
-        document.getElementById("horas").textContent = horas;
-        document.getElementById("minutos").textContent = minutos;
-        document.getElementById("segundos").textContent = segundos;}
-
         atualizarContagem();
+
         setInterval(atualizarContagem, 1000);
+
     </script>
+
+    <!-- SCRIPT DAS PARTÍCULAS -->
+
+    <script>
+
+        const particulas = document.getElementById("particulas");
+
+        const quantidade = window.innerWidth < 768 ? 20 : 40;
+
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            for (let i = 0; i < quantidade; i++) {
+
+                const particula = document.createElement("span");
+
+                particula.classList.add("particula");
+
+                const tamanho = Math.random() * 3 + 1;
+                const duracao = Math.random() * 15 + 10;
+
+                particula.style.width = tamanho + "px";
+                particula.style.height = tamanho + "px";
+
+                particula.style.left =
+                    Math.random() * 100 + "%";
+
+                particula.style.animationDuration =
+                    duracao + "s";
+
+                particula.style.animationDelay =
+                    -(Math.random() * duracao) + "s";
+
+                particulas.appendChild(particula);
+
+            }
+
+        }
+
+    </script>
+
 </body>
 </html>
