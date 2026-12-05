@@ -1,132 +1,100 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-    <link rel="stylesheet" href="styles/pagprincipal.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+<link rel="stylesheet" href="styles/pagprincipal.css">
 </head>
 <body>
-
-    <header>
-        <h1>Juju <br>Temp</h1>
-    </header>
-
-    <nav>
-        <div id="nav">
-            <p><a href="index.html">Home</a></p>
-            <p><a href="presentes.html">Presentes</a></p>
-        </div>
-    </nav>
-
-        <main>
-            <section id="primeirasec">
-                <h1>Fã N1 da Hello Kitty e GOCASE</h1>
-                <p>Um presente para uma pessoa incrível!</p>
-                <p>Enquanto houver internet e hospedagem, o seu presente sempre estará aqui.</p>
-            </section>
-        <section id="galeria">
-            <h1>Galeria de fotos</h1>
-            <div class="carrossel">
-                <div class="slides">
-                    <img src="imagens/brickshellokity.jpeg" alt="Foto 2">
-                    <img src="imagens/garrafa.jpeg" alt="Foto 3">
-                </div>
-
-            </div>
-
-            <div class="indicadores">
-                <span class="ativo"></span>
-                <span></span>
-            </div>
-        </section>
-
-        </main>
-
-        <script>
-            const slides = document.querySelector('.slides');
-            const imagens = document.querySelectorAll('.slides img');
-            const indicadores = document.querySelectorAll('.indicadores span');
-
-            let indice = 0;
-
-            let inicioX = 0;
-            let deslocamentoX = 0;
-            let arrastando = false;
-
-            function mostrarSlide() {
-                slides.style.transition = 'transform 0.4s ease';
-                slides.style.transform = `translateX(-${indice * 100}%)`;
-
-                indicadores.forEach((indicador, i) => {
-                    indicador.classList.toggle('ativo', i === indice);
-                });
-            }
-
-            function proximoSlide() {
-                indice++;
-
-                if (indice >= imagens.length) {
-                    indice = 0;
-                }
-
-                mostrarSlide();
-            }
-
-            function slideAnterior() {
-                indice--;
-
-                if (indice < 0) {
-                    indice = imagens.length - 1;
-                }
-
-                mostrarSlide();
-            }
-
-            slides.addEventListener('touchstart', (evento) => {
-                inicioX = evento.touches[0].clientX;
-                deslocamentoX = 0;
-                arrastando = true;
-
-                slides.style.transition = 'none';
-            });
-
-            slides.addEventListener('touchmove', (evento) => {
-                if (!arrastando) return;
-
-                const atualX = evento.touches[0].clientX;
-
-                deslocamentoX = atualX - inicioX;
-
-                const percentual = (deslocamentoX / slides.parentElement.offsetWidth) * 100;
-
-                slides.style.transform =
-                    `translateX(calc(-${indice * 100}% + ${percentual}%))`;
-            });
-
-            slides.addEventListener('touchend', () => {
-                if (!arrastando) return;
-
-                arrastando = false;
-
-                const limite = 50;
-
-                if (Math.abs(deslocamentoX) > limite) {
-
-                    if (deslocamentoX < 0) {
-                        proximoSlide();
-                    } else {
-                        slideAnterior();
-                    }
-
-                } else {
-                    mostrarSlide();
-                }
-            });
-        </script>
-</body>
-    <footer>
-
-    </footer>
+<header>
+<img class="flor flor-topo" src="imagens/lirio-superior.png" alt="">
+<img class="flor flor-base" src="imagens/lirio-inferior.png" alt="">
+<h1>Juju <br>Temp</h1>
+<p>Um cantinho especial para você</p>
+</header>
+<nav aria-label="Navegação principal"><div id="nav"><a href="index.html">Home</a><a href="presentes.html">Presentes</a></div></nav>
+<main>
+<section id="primeirasec" class="painel">
+<p class="rotulo">Para você</p>
+<h2>Fã N1 da Hello Kitty e GOCASE</h2>
+<div class="divisoria"></div>
+<p>Um presente para uma pessoa incrível!</p>
+<p>Enquanto houver internet e hospedagem, o seu presente sempre estará aqui.</p>
+</section>
+<section id="galeria" class="painel" aria-label="Galeria de fotos">
+<p class="rotulo">Recordações</p><h2>Galeria de fotos</h2>
+<div class="galeria-area">
+<button class="seta anterior" type="button" aria-label="Foto anterior">‹</button>
+<div class="carrossel" tabindex="0" aria-label="Fotos; use as setas do teclado para navegar">
+<div class="slides">
+<img src="imagens/brickshellokity.jpeg" alt="Bricks Hello Kitty" draggable="false">
+<img src="imagens/garrafa.jpeg" alt="Garrafa" draggable="false">
+</div></div>
+<button class="seta proxima" type="button" aria-label="Próxima foto">›</button>
+</div>
+<div class="indicadores" aria-label="Escolher foto"></div>
+<p class="dica">Deslize para ver mais fotos</p>
+</section>
+</main>
+<script>
+const carrossel = document.querySelector('.carrossel');
+const slides = document.querySelector('.slides');
+const imagens = [...slides.querySelectorAll('img')];
+const areaIndicadores = document.querySelector('.indicadores');
+let indice = 0, inicioX = 0, inicioY = 0, deslocamentoX = 0, ponteiro = null, horizontal = false;
+const indicadores = imagens.map((img, i) => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.setAttribute('aria-label', `Exibir foto ${i + 1}`);
+    botao.addEventListener('click', () => mostrarSlide(i));
+    areaIndicadores.appendChild(botao);
+    return botao;
+});
+function mostrarSlide(n = indice) {
+    indice = (n + imagens.length) % imagens.length;
+    slides.style.transition = '';
+    slides.style.transform = `translateX(-${indice * 100}%)`;
+    indicadores.forEach((b, i) => {
+        b.classList.toggle('ativo', i === indice);
+        b.setAttribute('aria-current', i === indice ? 'true' : 'false');
+    });
+    imagens.forEach((img, i) => img.setAttribute('aria-hidden', String(i !== indice)));
+}
+document.querySelector('.anterior').addEventListener('click', () => mostrarSlide(indice - 1));
+document.querySelector('.proxima').addEventListener('click', () => mostrarSlide(indice + 1));
+carrossel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault(); mostrarSlide(indice + (e.key === 'ArrowRight' ? 1 : -1));
+    }
+});
+carrossel.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || ponteiro !== null) return;
+    ponteiro = e.pointerId; inicioX = e.clientX; inicioY = e.clientY;
+    deslocamentoX = 0; horizontal = false;
+    carrossel.setPointerCapture(e.pointerId);
+    slides.style.transition = 'none';
+});
+carrossel.addEventListener('pointermove', e => {
+    if (e.pointerId !== ponteiro) return;
+    const dx = e.clientX - inicioX, dy = e.clientY - inicioY;
+    if (!horizontal && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) horizontal = true;
+    if (!horizontal) return;
+    deslocamentoX = dx;
+    const borda = (indice === 0 && dx > 0) || (indice === imagens.length - 1 && dx < 0);
+    const movimento = borda ? dx * .25 : dx;
+    slides.style.transform = `translateX(calc(-${indice * 100}% + ${movimento}px))`;
+});
+function finalizar(e, cancelar = false) {
+    if (e.pointerId !== ponteiro) return;
+    ponteiro = null;
+    if (!cancelar && horizontal && Math.abs(deslocamentoX) > 50) mostrarSlide(indice + (deslocamentoX < 0 ? 1 : -1));
+    else mostrarSlide();
+}
+carrossel.addEventListener('pointerup', e => finalizar(e));
+carrossel.addEventListener('pointercancel', e => finalizar(e, true));
+carrossel.addEventListener('lostpointercapture', e => finalizar(e, true));
+mostrarSlide();
+</script>
 </body>
 </html>

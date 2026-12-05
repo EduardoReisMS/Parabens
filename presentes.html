@@ -1,164 +1,39 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentes</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentes</title>
+<style>
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
-
-        /* Cores do site
-
-            #3646EE
-            #377FED
-            #6337ED
-
-        */
-
-        * {
-            margin: 0;
-        }
-
-        body {
-            font-family: 'Courier New', Courier, monospace;
-        }
-
-        header {
-            background-image: linear-gradient(to right, #3646EE, #377FED);
-        }
-
-        header > h1 {
-            font-size: 3.5em;
-            font-family: 'Dancing Script', cursive;
-            text-align: center;
-            color: white;
-            padding: 5px 0;
-            text-shadow: 2px 1px 1px #000000;
-        }
-
-        main {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        nav {
-            padding: 10px;
-            border: 2px solid #6337ED;
-        }
-
-        h1 {
-            padding: 10px 0;
-            font-size: 1.5em;
-            text-align: center;
-        }
-
-        #nav {
-            display: flex;
-            justify-content: space-around;
-            background-color: white;
-        }
-
-        a {
-            text-decoration: none;
-            color: black;
-        }
-
-        a:hover {
-            background-color: #6337ED;
-        }
-
-        p {
-            padding: 0 15px;
-        }
-
-        h2 {
-            margin: 10px 0;
-            text-align: center;
-        }
-
-        #presentesentregues > p {
-            text-indent: 27px;
-            margin: 0 auto;
-            text-align: justify;
-        }
-
-        #conversa {
-            width: 370px;
-            max-width: 100%;
-            display: block;
-            margin: 0 auto;
-        }
-
-        #img > img {
-            width: 250px;
-            display: block;
-            margin: 0 auto;
-        }
-
-        /* CONTAGEM REGRESSIVA */
-
-        #container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 30vh;
-            gap: 20px;
-        }
-
-        .unidade {
-            font-size: 1.2em;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .unidade p {
-            margin: 0 0 5px 0;
-            font-size: 16px;
-            padding: 0;
-        }
-
-        .unidade span {
-            font-size: 2em;
-            font-variant-numeric: tabular-nums;
-        }
-
-        #pagprincipal {
-            text-align: center;
-        }
-
-        /* SEÇÃO DOS NOVOS PRESENTES */
-
-        #presentes-especiais {
-            margin: 10px 0 60px;
-            padding-left: 15px;
-            padding-right: 15px;
-            text-align: center;
-        }
-
-        #mensagem0112 {
-            margin: 10px 0 60px;
-            padding-left: 15px;
-            padding-right: 15px;
-            text-indent: 27px;
-            text-align: justify;
-        }
-
-        /* ANIMAÇÃO DE ENTRADA */
-
-        .revelar {
-            opacity: 0;
-            transform: translateY(60px);
-            transition: opacity 1s ease, transform 1s ease;
-        }
-
-        .revelar.visivel {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { min-height: 100vh; color: white; font-family: Georgia, serif; background: linear-gradient(155deg,#2636AD,#3646EE 50%,#377FED) fixed; line-height: 1.65; }
+header { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: 42px 20px 28px; }
+header h1 { font: 600 clamp(3.2rem,9vw,4.8rem)/1.05 'Dancing Script',cursive; text-shadow: 0 3px 12px #0003; }
+header p { margin-top: 14px; color: #e0e6ff; font-style: italic; }
+.flor { position: absolute; z-index: -1; width: clamp(130px,37vw,300px); pointer-events: none; }
+.flor-topo { top: -30px; left: -35px; }
+.flor-base { bottom: 0px; right: 0px; }
+nav { text-align: center; padding: 8px 20px 24px; }
+a { color: inherit; text-underline-offset: 4px; }
+.voltar { display: inline-block; text-decoration: none; border: 1px solid #ffffff80; border-radius: 30px; padding: 8px 25px; background: #ffffff12; }
+.voltar:hover { background: #ffffff30; }
+a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+main { width: min(100%,820px); margin: auto; padding: 0 18px 40px; }
+.painel, #presentes-especiais { background: #ffffff12; border: 1px solid #ffffff40; border-radius: 22px; padding: clamp(18px,4vw,32px); box-shadow: 0 10px 30px #17236c30; margin-bottom: 24px; }
+.data { text-align: center; font-size: .75rem; letter-spacing: .16em; color: #e0e6ff; }
+h2 { text-align: center; font: 600 clamp(2rem,7vw,2.8rem)/1.2 'Dancing Script',cursive; margin: 8px 0 22px; }
+.lista { list-style: none; padding: 0; }
+.lista li { padding: 11px 4px; border-bottom: 1px solid #ffffff25; display: flex; align-items: baseline; gap: 12px; }
+.lista li:last-child { border: 0; }
+.lista li::before { content: '✧'; color: #e1e8ff; flex-shrink: 0; }
+#mensagem0112 { background: #f9faff; color: #26365e; border-radius: 15px; padding: clamp(18px,4vw,30px); box-shadow: 0 6px 20px #0002; }
+#mensagem0112 p + p { margin-top: 16px; }
+h3 { text-align: center; font-weight: normal; font-size: 1.15rem; margin: 36px 0 0; }
+.legenda { font-size: .8rem; color: #e0e6ff; text-align: center; margin-top: 12px; }
+footer { text-align: center; color: #e0e6ff; font-size: .85rem; padding: 0 20px 30px; }
         /* CENÁRIO DO CARTÃO */
 
         .cena-cartao {
@@ -370,95 +245,51 @@
             background-color: transparent;
         }
 
-        /* ANIMAR APENAS QUANDO ESTIVER VISÍVEL */
 
-        .flutuacao,
-        .cartao,
-        .sombra-cartao {
-            animation-play-state: paused;
-        }
-
-        #presentes-especiais.visivel .flutuacao,
-        #presentes-especiais.visivel .cartao,
-        #presentes-especiais.visivel .sombra-cartao {
-            animation-play-state: running;
-        }
-
-        /* ACESSIBILIDADE */
-
-        @media (prefers-reduced-motion: reduce) {
-
-            .flutuacao,
-            .cartao,
-            .sombra-cartao {
-                animation: none;
-            }
-
-            .revelar {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-        }
-
-        /* TELAS MENORES */
-
-        @media (max-width: 340px) {
-
-            .cartao-frente,
-            .cartao-verso {
-                padding: 12px;
-            }
-
-            .tarja {
-                margin-left: -12px;
-                margin-right: -12px;
-            }
-
-            #container {
-                gap: 10px;
-            }
-        }
-
-    </style>
+/* Ajustes do cartão para telas pequenas e fundo azul */
+.cena-cartao { width: 100%; margin-top: 36px; }
+.cartao-frente,.cartao-verso { background: linear-gradient(135deg,#17265f,#3646ee 65%,#6337ed); border: 1px solid #ffffff50; padding: clamp(12px,4vw,20px); line-height: 1.25; }
+.cartao-frente h2 { font: 600 1.45rem 'Dancing Script',cursive; }
+.numero-cartao { font-family: monospace; font-size: clamp(12px,3.6vw,17px); }
+.nome-cartao { font-size: .75rem; }
+.tarja { margin-left: calc(-1 * clamp(12px,4vw,20px)); margin-right: calc(-1 * clamp(12px,4vw,20px)); }
+.sombra-cartao { background: #101b55aa; }
+.ingressos { margin: 24px auto 8px; }
+.ingressos img { border: 1px solid #ffffff50; }
+.flutuacao,.cartao,.sombra-cartao { animation-play-state: paused; }
+.cena-cartao.visivel .flutuacao,.cena-cartao.visivel .cartao,.sombra-cartao.visivel { animation-play-state: running; }
+.revelar { animation: entrada .85s ease both; }
+@keyframes entrada { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@media(min-width: 768px) { .lista { display: grid; grid-template-columns: 1fr 1fr; column-gap: 25px; } .lista li { border-bottom: 1px solid #ffffff25; } }
+@media(max-width: 350px) { main { padding-inline: 12px; } .painel,#presentes-especiais { padding: 14px; } .chip { margin-top: 7px; height: 23px; } .numero-cartao,.nome-cartao { margin-top: 7px; } }
+@media(prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } }
+</style>
 </head>
-
 <body>
-
-    <header>
-        <h1>Juju <br>Temp</h1>
-    </header>
-
-    <nav>
-        <div id="nav">
-            <p><a href="pagprincipal.html">Voltar</a></p>
-        </div>
-    </nav>
-
-    <main>
-
-        <h1>Presentes entregues em 2025</h1>
-
-        <ul>
+<header>
+    <img class="flor flor-topo" src="imagens/lirio-superior.png" alt="">
+    <img class="flor flor-base" src="imagens/lirio-inferior.png" alt="">
+    <h1>Juju<br>Temp</h1>
+    <p>Presentes e memórias</p>
+</header>
+<nav aria-label="Navegação"><a class="voltar" href="pagprincipal.html">« Voltar</a></nav>
+<main>
+    <section class="painel">
+        <p class="data">2025</p>
+        <h2>Presentes entregues</h2>
+        <ul class="lista">
             <li>Almoço;</li>
             <li>Batom e Gloss;</li>
             <li>Doces;</li>
             <li>Passeio no shopping e cineminha;</li>
             <li>Muita fofoca;</li>
-            <li>Um site. <a href="paginas_antigas/indexold.html">» Link «</a></li>
+            <li><span>Um site. <a href="paginas_antigas/indexold.html">» Link «</a></span></li>
         </ul>
-
-        <h1>01/12/2026</h1>
-
-        <section >
-            
-        </section>
-
-        <!-- NOVA SEÇÃO DE PRESENTES -->
-
+    </section>
         <section id="presentes-especiais" hidden>
 
-            <h1>Seus presentes</h1>
+            <p class="data">01/12/2026</p>
+            <h2>Seus presentes</h2>
 
             <div id="mensagem0112">
                 <p>No dia 18/10, estávamos conversando sobre algumas coisas e você citou sobre eu pagar suas manutenções este mês. Bom, como você fará duas vezes, pode deixar que essa no início do mês eu pago - como você já adivinhou.</p>
@@ -466,6 +297,7 @@
                 <p>Aproveite o início do seu mês favorito com muita alegria! Nos vemos dia 27/12.</p>
             </div>
 
+            <h3>Um cuidado especial</h3>
             <!-- CARTÃO DE CRÉDITO -->
 
             <div class="cena-cartao">
@@ -519,6 +351,7 @@
 
             <div class="sombra-cartao"></div>
 
+            <h3>Um momento de cinema</h3>
             <!-- INGRESSO CINEMARK -->
 
             <div class="ingressos">
@@ -531,61 +364,47 @@
                          alt="Vale-presente de dois ingressos Cinemark">
 
                 </a>
-
+                <p class="legenda">Toque no ingresso para ampliar.</p>
             </div>
 
         </section>
 
-    </main>
-
-    <script>
-    const dataLiberacao = new Date("2026-12-01T00:00:00-03:00");
-
-    function liberarPresentes() {
-        if (new Date() >= dataLiberacao) {
-            document.getElementById("presentes-especiais").hidden = false;
-        }
-    }
-
-    liberarPresentes();
-    setInterval(liberarPresentes, 1000);
-    </script>
-
-    <script>
-    /* ANIMAÇÃO AO DESCER A PÁGINA */
-
-    const secaoPresentes = document.getElementById("presentes-especiais");
-
+</main>
+<footer>Juju Temp</footer>
+<script>
+const dataLiberacao = new Date("2026-12-01T00:00:00-03:00");
+const secao = document.getElementById("presentes-especiais");
+const cena = secao.querySelector(".cena-cartao");
+const sombra = secao.querySelector(".sombra-cartao");
+let liberado = false;
+let timer;
+function liberarPresentes() {
+    if (liberado || new Date() < dataLiberacao) return;
+    liberado = true;
+    secao.hidden = false;
+    clearInterval(timer);
     if ("IntersectionObserver" in window) {
-
-        secaoPresentes.classList.add("revelar");
-
-        const observador = new IntersectionObserver((entradas) => {
-
-            entradas.forEach((entrada) => {
-
-                if (entrada.isIntersecting) {
-
-                    entrada.target.classList.add("visivel");
-
+        const observador = new IntersectionObserver(entradas => {
+            entradas.forEach(entrada => {
+                if (entrada.target === cena) {
+                    cena.classList.toggle("visivel", entrada.isIntersecting);
+                    sombra.classList.toggle("visivel", entrada.isIntersecting);
+                } else if (entrada.isIntersecting) {
+                    entrada.target.classList.add("revelar");
                     observador.unobserve(entrada.target);
-
                 }
-
             });
-
-        }, {
-            threshold: 0.15
-        });
-
-        observador.observe(secaoPresentes);
-
+        }, { threshold: 0.1 });
+        observador.observe(cena);
+        observador.observe(document.getElementById("mensagem0112"));
+        observador.observe(secao.querySelector(".ingressos"));
     } else {
-
-        secaoPresentes.classList.add("visivel");
-
+        cena.classList.add("visivel");
+        sombra.classList.add("visivel");
     }
+}
+timer = setInterval(liberarPresentes, 1000);
+liberarPresentes();
 </script>
-
 </body>
 </html>

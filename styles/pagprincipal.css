@@ -1,136 +1,46 @@
+
+    
+  
 @charset "UTF-8";
-
-/* Fontes de texto
-
-@import url('https://fonts.googleapis.com/css2?family=Playwrite+BE+WAL+Guides&family=Playwrite+CU+Guides&display=swap');
-
-font-family: 'Playwrite CU Guides', cursive;
-
-*/
-
-/* Cores do site
-
-    #3646EE
-    #377FED
-    #6337ED
-
-*/
-
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { min-height: 100vh; min-height: 100dvh; background: linear-gradient(155deg,#2636AD,#3646EE 50%,#377FED); color: white; font-family: Georgia,serif; }
+header { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: 38px 20px 28px; }
+header h1 { font-family: 'Dancing Script',cursive; font-size: clamp(3.5rem,9vw,5rem); line-height: .95; text-shadow: 2px 2px 5px #0003; }
+header p { margin-top: 22px; font-style: italic; font-size: .95rem; }
+.flor { position: absolute; z-index: -1; width: clamp(105px,32vw,260px); max-height: 90%; object-fit: contain; pointer-events: none; }
+.flor-topo { top: 0; left: 0; transform-origin: top left; animation: brisa 8s ease-in-out infinite; }
+.flor-base { bottom: 0; right: 0; transform-origin: bottom right; animation: brisa 9s ease-in-out infinite reverse; }
+@keyframes brisa { 0%,100% { transform: rotate(0); } 50% { transform: rotate(2deg); } }
+nav { padding: 0 18px 10px; }
+#nav { display: flex; gap: 6px; width: min(100%,290px); margin: auto; padding: 5px; border: 1px solid #ffffff55; border-radius: 40px; background: #ffffff15; }
+#nav a { flex: 1; text-align: center; color: white; text-decoration: none; padding: 12px 8px; border-radius: 30px; transition: background .25s; }
+#nav a:first-child { background: #ffffff20; }
+#nav a:hover,#nav a:focus-visible { background: #ffffff35; }
+main { width: min(100%,900px); margin: auto; padding: 18px 16px 30px; display: grid; gap: 22px; }
+.painel { min-width: 0; padding: 24px 16px; text-align: center; background: #ffffff12; border: 1px solid #ffffff40; border-radius: 20px; box-shadow: 0 8px 28px #0002; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: aparecer .8s ease both; }
+#galeria { animation-delay: .15s; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+.rotulo { text-transform: uppercase; letter-spacing: 3px; font-size: .65rem; color: #e0e6ff; margin-bottom: 12px; }
+#primeirasec h2 { font-size: clamp(1.15rem,4.5vw,1.65rem); line-height: 1.4; }
+#primeirasec p:not(.rotulo) { line-height: 1.7; margin: 10px auto; max-width: 580px; font-size: .95rem; }
+.divisoria { width: 55px; height: 1px; background: #ffffff80; margin: 16px auto; }
+#galeria h2 { font: 600 clamp(2rem,7vw,2.8rem) 'Dancing Script',cursive; margin-bottom: 20px; }
+.galeria-area { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; gap: 4px; align-items: center; max-width: 570px; margin: auto; }
+.carrossel { width: 100%; overflow: hidden; border-radius: 14px; border: 1px solid #ffffff55; background: #17265f40; touch-action: pan-y; cursor: grab; user-select: none; }
+.carrossel:active { cursor: grabbing; }
+.slides { display: flex; width: 100%; transition: transform .4s ease; }
+.slides img { display: block; flex: 0 0 100%; width: 100%; aspect-ratio: 4/5; object-fit: contain; pointer-events: none; }
+.seta { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #ffffff60; background: #ffffff15; color: white; font: 28px Georgia,serif; cursor: pointer; }
+.seta:hover { background: #ffffff35; }
+.indicadores { display: flex; justify-content: center; gap: 2px; margin-top: 10px; }
+.indicadores button { width: 44px; height: 32px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.indicadores button::after { content: ''; width: 8px; height: 8px; border-radius: 10px; background: #ffffff70; transition: width .25s; }
+.indicadores .ativo::after { width: 23px; background: white; }
+.dica { font-size: .78rem; color: #e0e6ff; }
+footer { padding: 0 20px 30px; text-align: center; font-style: italic; font-size: .85rem; color: #e0e6ff; }
+:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (min-width: 768px) { header { padding: 48px 20px 36px; } main { padding: 24px 30px 40px; gap: 26px; } .painel { padding: 32px; } .galeria-area { gap: 14px; } .slides img { aspect-ratio: 4/3; } }
+@media (max-width: 340px) { main { padding-inline: 10px; } .painel { padding-inline: 10px; } .galeria-area { gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; transition: none !important; } }
 
-* {
-    margin: 0px;
-    padding: 0px;
-}
-
-header {
-    background-image: linear-gradient(to right, #3646EE, #377FED);
-}
-
-header > h1 {
-    font-size: 3.5em;
-    font-family: 'Dancing Script', cursive;
-    text-align: center;
-    color: white;
-    padding: 5px 0px;
-    text-shadow: 2px 1px 1px #000000;
-}
-
-section {
-    margin: 10px 0px;
-}
-
-main {
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-#primeirasec > h1 {
-    margin-bottom: 10px;
-    font-size: 1.5em;
-    text-align: center;
-}
-
-#primeirasec > p {
-    text-indent: 27px;
-    margin: auto;
-    text-align: justify;
-}
-
-body {
-    font-family: 'Courier New', Courier, monospace;
-}
-
-nav {
-    padding: 10px;
-    border: 2px solid #6337ED;
-}
-
-p {
-    padding: 0px 10px;
-}
-
-#nav {
-    display: flex;
-    justify-content: space-around;
-    background-color: white;
-}
-
-a {
-    text-decoration: none;
-    color: black;
-}
-
-a:hover {
-    background-color: #6337ED;
-}
-
-#conteudo {
-    margin-top: 100px;
-    text-align: center;
-}
-
-#galeria > h1 {
-    font-size: 1.5em;
-    margin-top: 30px;
-    margin-bottom: 10px;
-    text-align: center;
-}
-
-.carrossel {
-    width: 50vw;
-    max-width: 500px;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 15px;
-}
-
-.slides {
-    display: flex;
-    transition: transform 0.4s ease;
-}
-
-.slides img {
-    width: 100%;
-    flex-shrink: 0;
-    display: block;
-    object-fit: cover;
-}
-
-.indicadores {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 10px;
-}
-
-.indicadores span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #aaa;
-}
-
-.indicadores .ativo {
-    background-color: #6337ED;
-}
